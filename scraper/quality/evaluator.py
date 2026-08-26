@@ -150,7 +150,7 @@ class AvaliadorQualidadeDados:
 
         bloco_ref = ""
         if cob is not None and prec is not None:
-            bloco_ref = dedent(f"""
+            bloco_ref = dedent(f"""\
             ## Validação contra Amostra de Referência
 
             | Dimensão | Resultado |
@@ -159,7 +159,7 @@ class AvaliadorQualidadeDados:
             | Precisão | {prec[0]:.1f}% ({prec[1]}/{prec[2]} títulos idênticos) |
             """)
 
-        return dedent(f"""\
+        relatorio_base = dedent(f"""\
         # Relatório de Qualidade dos Dados
 
         **Arquivo**: `{self.caminho_coletado.name}` | **Registros**: {len(self.dados_coletados)}
@@ -175,9 +175,11 @@ class AvaliadorQualidadeDados:
         | Resumos truncados | Com '...' (extração parcial) | {pct_trunc:.1f}% ({qtd_trunc}) |
         | Datas relativas | Não normalizadas (ex: "há 2h") | {pct_rel:.1f}% ({qtd_rel}) |
         | Atualidade | Média de dias pub→coleta | {dias:.1f} dias ({qtd_dias} regs) |
-
-        {bloco_ref}
         """)
+
+        if bloco_ref:
+            return f"{relatorio_base}\n{bloco_ref}"
+        return relatorio_base
 
     def exibir(self):
         print(self.gerar_relatorio())
@@ -187,10 +189,18 @@ def main():
     parser = argparse.ArgumentParser(description="Avaliador de qualidade dos dados do G1")
     parser.add_argument("-c", "--coletado", required=True, help="CSV coletado")
     parser.add_argument("-r", "--referencia", help="CSV de referência (opcional)")
+    parser.add_argument("-o", "--output", help="Caminho para salvar o relatório em Markdown (opcional)")
     args = parser.parse_args()
 
     av = AvaliadorQualidadeDados(Path(args.coletado), Path(args.referencia) if args.referencia else None)
-    av.exibir()
+    relatorio = av.gerar_relatorio()
+    print(relatorio)
+
+    if args.output:
+        caminho_out = Path(args.output)
+        caminho_out.parent.mkdir(parents=True, exist_ok=True)
+        caminho_out.write_text(relatorio, encoding="utf-8")
+        logger.info("Relatório salvo em %s", caminho_out)
 
 
 if __name__ == "__main__":
