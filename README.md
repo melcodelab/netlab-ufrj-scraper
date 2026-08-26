@@ -50,7 +50,7 @@ netlab-ufrj-scraper/
 │   ├── test_parser.py
 │   ├── test_evaluator.py
 │   └── test_browser_collector.py
-├── data/                     # Saída dos arquivos coletados (não versionado)
+├── data/                     # Saída dos arquivos coletados pelo scrapy
 ├── docs/                     # Documentação do projeto
 ├── requirements.txt
 └── README.md
