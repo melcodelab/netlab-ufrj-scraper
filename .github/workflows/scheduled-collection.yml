@@ -28,10 +28,17 @@ jobs:
       - name: Coletar notícias sobre LGPD no G1
         run: python -m scraper.main --query lgpd --strategy api --format both --limit 50
 
+      - name: Avaliar qualidade dos dados
+        run: |
+          python -m scraper.quality.evaluator -c data/g1_lgpd_api.csv -r data/amostra_referencia.csv -o data/relatorio_qualidade.md
+          cat data/relatorio_qualidade.md >> $GITHUB_STEP_SUMMARY
+
       - name: Publicar dados coletados
         uses: actions/upload-artifact@v4
         with:
           name: noticias-lgpd-${{ github.run_number }}
-          path: data/g1_lgpd_api.*
+          path: |
+            data/g1_lgpd_api.*
+            data/relatorio_qualidade.md
           if-no-files-found: error
           retention-days: 30

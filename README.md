@@ -122,9 +122,11 @@ O módulo `scraper/quality/evaluator.py` calcula métricas sobre os dados coleta
 # Apenas métricas intrínsecas
 python -m scraper.quality.evaluator -c data/g1_lgpd_api.csv
 
-# Com amostra de referência (habilita métricas de cobertura e precisão)
-python -m scraper.quality.evaluator -c data/g1_lgpd_api.csv -r data/amostra_referencia.csv
+# Com amostra de referência e salvando relatório em Markdown (-o)
+python -m scraper.quality.evaluator -c data/g1_lgpd_api.csv -r data/amostra_referencia.csv -o data/relatorio_qualidade.md
 ```
+
+O relatório Markdown gerado é salvo em `data/relatorio_qualidade.md` e também exibido automaticamente no **Step Summary** dos workflows do GitHub Actions.
 
 ---
 

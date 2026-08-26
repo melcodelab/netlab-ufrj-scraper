@@ -63,6 +63,15 @@ jobs:
           --format ${{ inputs.format }}
           --limit ${{ inputs.limit }}
 
+      - name: Avaliar qualidade dos dados
+        run: |
+          for csv in data/g1_*.csv; do
+            if [ -f "$csv" ]; then
+              python -m scraper.quality.evaluator -c "$csv" -r data/amostra_referencia.csv >> $GITHUB_STEP_SUMMARY
+              echo "" >> $GITHUB_STEP_SUMMARY
+            fi
+          done
+
       - name: Publicar dados coletados
         uses: actions/upload-artifact@v4
         with:
