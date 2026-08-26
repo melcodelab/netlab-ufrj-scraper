@@ -200,7 +200,3 @@ Na página da execução concluída:
 ![logs da coleta](docs/logs.png)
 
 Os artifacts ficam disponíveis por **30 dias**. Depois de baixar e descompactar o ZIP, os dados estarão nos arquivos `g1_<termo>_<estratégia>.<formato>` e o relatório em `relatorio_qualidade.md`.
-
-### Coleta automática de LGPD
-
-O workflow **Coleta de dados sobre a LGPD no G1** roda diariamente às 9h UTC, sem necessidade de intervenção. Para consultar uma execução automática, acesse **Actions → Coleta de dados sobre a LGPD no G1**, abra a execução mais recente e use o **Summary** ou o artifact `noticias-lgpd-<número-da-execução>`.
