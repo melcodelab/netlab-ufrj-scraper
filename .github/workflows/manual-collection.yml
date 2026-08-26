@@ -51,6 +51,9 @@ jobs:
       - name: Instalar dependências
         run: pip install -r requirements.txt
 
+      - name: Limpar saídas de execuções anteriores
+        run: rm -f data/g1_*.csv data/g1_*.json data/relatorio_qualidade.md
+
       - name: Instalar Chromium
         if: inputs.strategy == 'browser' || inputs.strategy == 'both'
         run: playwright install --with-deps chromium

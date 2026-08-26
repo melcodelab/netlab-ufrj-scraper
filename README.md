@@ -104,7 +104,7 @@ Os arquivos gerados são salvos em `data/` com o nome `g1_<termo>_<estratégia>.
 
 ---
 
-## Testes
+## Testes Unitários
 
 ```bash
 pytest -v
