@@ -1,0 +1,72 @@
+name: Coleta manual de notícias no G1
+
+on:
+  workflow_dispatch:
+    inputs:
+      query:
+        description: "Termo(s) de busca separados por espaço"
+        required: true
+        type: string
+      strategy:
+        description: "Estratégia de coleta"
+        required: true
+        default: api
+        type: choice
+        options:
+          - api
+          - browser
+          - both
+      format:
+        description: "Formato dos arquivos"
+        required: true
+        default: csv
+        type: choice
+        options:
+          - csv
+          - json
+          - both
+      limit:
+        description: "Quantidade máxima por termo"
+        required: true
+        default: "50"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Instalar Chromium
+        if: inputs.strategy == 'browser' || inputs.strategy == 'both'
+        run: playwright install --with-deps chromium
+
+      - name: Coletar notícias
+        run: >-
+          python -m scraper.main
+          --query ${{ inputs.query }}
+          --strategy ${{ inputs.strategy }}
+          --format ${{ inputs.format }}
+          --limit ${{ inputs.limit }}
+
+      - name: Publicar dados coletados
+        uses: actions/upload-artifact@v4
+        with:
+          name: noticias-${{ github.run_number }}
+          path: data/g1_*
+          if-no-files-found: error
+          retention-days: 30
