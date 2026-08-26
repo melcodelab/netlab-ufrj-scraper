@@ -134,6 +134,12 @@ O relatório Markdown gerado é salvo em `data/relatorio_qualidade.md` e também
 
 O projeto tem três workflows em `.github/workflows/`. Eles podem ser visualizados e acionados na aba **Actions** do repositório no GitHub.
 
+### Demonstração
+
+O GIF abaixo mostra como iniciar uma coleta manual pelo GitHub Actions:
+
+![Execução manual pelo GitHub Actions](docs/video%20scrapy.gif)
+
 ### `ci.yml` — Integração contínua
 
 Roda os testes automaticamente em todo `push` e `pull request`. Garante que nenhuma alteração quebra a suíte de testes antes de ser integrada.
@@ -170,3 +176,31 @@ Para acionar: **Actions → Coleta manual de notícias → Run workflow** e pree
 | Limite por termo | número inteiro | `50` |
 
 Os arquivos gerados ficam disponíveis como artifact por 30 dias na própria execução do workflow.
+
+### Como executar pelo GitHub Actions
+
+1. Acesse o repositório no GitHub e abra a aba **Actions**.
+2. No menu lateral, selecione **Coleta manual de notícias no G1**.
+3. Clique em **Run workflow**.
+4. Escolha a branch que contém o workflow e preencha o termo ou os termos de busca.
+5. Selecione a estratégia, o formato dos arquivos e o limite de resultados.
+6. Clique novamente em **Run workflow** para iniciar a execução.
+7. Clique na execução que aparecer na lista para acompanhar os passos em tempo real.
+
+O campo de busca aceita mais de um termo separado por espaço, por exemplo `lgpd anpd`. Para termos com espaços, como `proteção de dados`, execute uma busca por vez ou use a execução local, pois cada palavra é interpretada pela CLI como um termo separado.
+
+### Como acessar os resultados
+
+Na página da execução concluída:
+
+- **Summary**: exibe o relatório de qualidade gerado pelo workflow, com métricas de completude, unicidade, consistência, rastreabilidade, cobertura e precisão.
+- **Artifacts**: na parte inferior da página, clique em `noticias-<número-da-execução>` para baixar um arquivo ZIP com os CSVs, JSONs e o relatório Markdown.
+- **Logs**: clique em cada etapa para consultar mensagens da coleta, quantidade de notícias encontradas e eventuais falhas.
+
+![logs da coleta](docs/logs.png)
+
+Os artifacts ficam disponíveis por **30 dias**. Depois de baixar e descompactar o ZIP, os dados estarão nos arquivos `g1_<termo>_<estratégia>.<formato>` e o relatório em `relatorio_qualidade.md`.
+
+### Coleta automática de LGPD
+
+O workflow **Coleta de dados sobre a LGPD no G1** roda diariamente às 9h UTC, sem necessidade de intervenção. Para consultar uma execução automática, acesse **Actions → Coleta de dados sobre a LGPD no G1**, abra a execução mais recente e use o **Summary** ou o artifact `noticias-lgpd-<número-da-execução>`.
