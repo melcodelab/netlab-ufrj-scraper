@@ -1,0 +1,34 @@
+[
+  {
+    "result": {
+      "hits": {
+        "hits": [
+          {
+            "_source": {
+              "title": "Nova regra da <em>LGPD</em> entra em vigor",
+              "url": "https://busca.globo.com/link?u=https%3A%2F%2Fg1.globo.com%2Ftecnologia%2Fnoticia%2F2026%2F01%2F01%2Fnova-regra-lgpd.ghtml",
+              "caption": "Resumo sobre as novas diretrizes de proteção de dados.",
+              "body": "Texto completo da matéria abordando saneamento de dados e sanções.",
+              "issued": "2026-01-01T10:00:00Z"
+            },
+            "highlight": {
+              "body": [
+                "Empresas devem se adequar à <em>LGPD</em> para evitar multas."
+              ]
+            }
+          },
+          {
+            "_source": {
+              "title": "Vazamento de dados alerta para LGPD",
+              "url": "https://g1.globo.com/politica/noticia/2026/02/02/vazamento-alerta-lgpd.ghtml",
+              "caption": "Incidente em órgão público afeta milhares de cidadãos.",
+              "body": "Corpo da notícia sobre a investigação da ANPD.",
+              "issued": "2026-02-02T14:30:00Z"
+            },
+            "highlight": {}
+          }
+        ]
+      }
+    }
+  }
+]
